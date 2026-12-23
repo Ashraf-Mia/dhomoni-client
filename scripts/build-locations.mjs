@@ -13,19 +13,31 @@ const read = (file) => {
   return parsed.data ?? parsed;
 };
 
-const rawDistricts = read("districts.json");
-const rawUpazilas = read("upazilas.json");
-
 const byName = (a, b) => a.name.localeCompare(b.name);
 
-const districts = rawDistricts
+const divisions = read("divisions.json")
   .map((d) => ({ id: String(d.id), name: d.name, bnName: d.bn_name ?? "" }))
   .sort(byName);
+const divisionIds = new Set(divisions.map((d) => d.id));
 
+const districtsBad = [];
+const districts = read("districts.json")
+  .map((d) => ({
+    id: String(d.id),
+    divisionId: String(d.division_id),
+    name: d.name,
+    bnName: d.bn_name ?? "",
+  }))
+  .filter((d) => {
+    const ok = divisionIds.has(d.divisionId);
+    if (!ok) districtsBad.push(d);
+    return ok;
+  })
+  .sort(byName);
 const districtIds = new Set(districts.map((d) => d.id));
 
-const unresolved = [];
-const upazilas = rawUpazilas
+const upazilasBad = [];
+const upazilas = read("upazilas.json")
   .map((u) => ({
     id: String(u.id),
     districtId: String(u.district_id),
@@ -34,22 +46,23 @@ const upazilas = rawUpazilas
   }))
   .filter((u) => {
     const ok = districtIds.has(u.districtId);
-    if (!ok) unresolved.push(u);
+    if (!ok) upazilasBad.push(u);
     return ok;
   })
   .sort(byName);
 
+console.log(`Divisions: ${divisions.length} (expected 8)`);
 console.log(`Districts: ${districts.length} (expected 64)`);
 console.log(`Upazilas: ${upazilas.length} (expected 495)`);
 
-if (unresolved.length) {
-  console.error(`Upazilas without a matching district: ${unresolved.length}`);
-  console.error("Sample:", JSON.stringify(unresolved[0], null, 2));
+if (districtsBad.length || upazilasBad.length) {
+  console.error("Unmatched districts:", districtsBad.length, districtsBad[0]);
+  console.error("Unmatched upazilas:", upazilasBad.length, upazilasBad[0]);
   process.exit(1);
 }
 
 writeFileSync(
   "src/data/bd-locations.json",
-  JSON.stringify({ districts, upazilas }),
+  JSON.stringify({ divisions, districts, upazilas }),
 );
 console.log("Saved src/data/bd-locations.json");
