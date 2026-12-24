@@ -25,7 +25,15 @@ export default function BloodGroupSelect({
   placeholder = "Select blood group",
 }: Props) {
   return (
-    <Select value={value} onValueChange={onChange} disabled={disabled}>
+    <Select
+      value={value}
+      onValueChange={(nextValue) => {
+        if (nextValue !== null) {
+          onChange(nextValue);
+        }
+      }}
+      disabled={disabled}
+    >
       <SelectTrigger id={id} className="w-full">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
