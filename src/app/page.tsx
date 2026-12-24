@@ -43,9 +43,19 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Banner section */}
-        <section className="border-b bg-primary/5">
-          <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
+        {/* Banner section with a soft gradient background */}
+        <section className="relative overflow-hidden border-b bg-linear-to-br from-primary/15 via-background to-accent/10">
+          {/* Decorative blurred circles for a subtle glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-accent/20 blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
