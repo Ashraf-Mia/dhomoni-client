@@ -8,3 +8,5 @@ export const BLOOD_GROUPS = [
   "O+",
   "O-",
 ] as const;
+
+export type Role = "admin" | "volunteer" | "donor";
