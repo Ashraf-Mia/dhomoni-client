@@ -3,7 +3,7 @@
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Droplet, HandCoins, Phone, Search } from "lucide-react";
+import { Droplet, HandCoins, Mail, Phone, Search } from "lucide-react";
 import { toast } from "sonner";
 
 import Navbar from "@/components/layout/navbar";
@@ -199,13 +199,22 @@ export default function Home() {
                       Our team is available to answer your questions about
                       blood donation.
                     </CardDescription>
-                    <a
-                      href="tel:+8801712345678"
-                      className="inline-flex items-center gap-2 text-base font-medium text-primary hover:underline"
-                    >
-                      <Phone className="size-4" />
-                      +880 1712-345678
-                    </a>
+                    <div className="space-y-2">
+                      <a
+                        href="tel:+8801712345678"
+                        className="flex items-center gap-2 text-base font-medium text-primary hover:underline"
+                      >
+                        <Phone className="size-4" />
+                        +880 1712-345678
+                      </a>
+                      <a
+                        href="mailto:support@dhomoni.com"
+                        className="flex items-center gap-2 text-base font-medium text-primary hover:underline"
+                      >
+                        <Mail className="size-4" />
+                        support@dhomoni.com
+                      </a>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
