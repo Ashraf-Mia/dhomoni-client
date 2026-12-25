@@ -1,12 +1,14 @@
 "use client";
 
+import type { FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Droplet, HandCoins, Search } from "lucide-react";
+import { Droplet, HandCoins, Phone, Search } from "lucide-react";
+import { toast } from "sonner";
 
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -14,6 +16,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 // Features shown in the featured section
 const features = [
@@ -38,6 +43,13 @@ const features = [
 ];
 
 export default function Home() {
+  // Show a success message and clear the form after submitting
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    toast.success("Thanks! We received your message.");
+    event.currentTarget.reset();
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -146,6 +158,110 @@ export default function Home() {
                   </motion.div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact section */}
+        <section className="border-t bg-muted/40">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
+              className="text-center"
+            >
+              <h2 className="text-3xl sm:text-4xl">Contact Us</h2>
+              <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+                Have a question or need help? Send us a message and we will get
+                back to you.
+              </p>
+            </motion.div>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              {/* Contact number card */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+              >
+                <Card className="h-full">
+                  <CardHeader>
+                    <div className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Phone className="size-5" />
+                    </div>
+                    <CardTitle className="mt-2 text-lg">Call Us</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <CardDescription>
+                      Our team is available to answer your questions about
+                      blood donation.
+                    </CardDescription>
+                    <a
+                      href="tel:+8801712345678"
+                      className="inline-flex items-center gap-2 text-base font-medium text-primary hover:underline"
+                    >
+                      <Phone className="size-4" />
+                      +880 1712-345678
+                    </a>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              {/* Contact form */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.2 }}
+              >
+                <Card className="h-full">
+                  <CardContent>
+                    <form
+                      onSubmit={handleContactSubmit}
+                      className="space-y-4"
+                    >
+                      <div className="space-y-2">
+                        <Label htmlFor="contact-name">Name</Label>
+                        <Input
+                          id="contact-name"
+                          name="name"
+                          placeholder="Your name"
+                          required
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="contact-email">Email</Label>
+                        <Input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          placeholder="you@example.com"
+                          required
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="contact-message">Message</Label>
+                        <Textarea
+                          id="contact-message"
+                          name="message"
+                          placeholder="Write your message..."
+                          rows={4}
+                          required
+                        />
+                      </div>
+
+                      <Button type="submit" className="w-full">
+                        Send Message
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </div>
         </section>
