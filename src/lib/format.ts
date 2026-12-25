@@ -9,3 +9,19 @@ export const getInitials = (name?: string) =>
 // "আজ" ঢাকার সময় অনুযায়ী, YYYY-MM-DD ফরম্যাটে (সার্ভারের নিয়মের সাথে মিলিয়ে)
 export const getTodayInDhaka = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+
+// "2027-01-05" → "5 Jan 2027" (টাইমজোনে তারিখ যেন না সরে)
+export const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+// "14:30" → "2:30 PM"
+export const formatTime = (time: string) => {
+  const [hour, minute] = time.split(":").map(Number);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${suffix}`;
+};

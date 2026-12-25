@@ -19,6 +19,7 @@ import { apiFetch, getErrorMessage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { BLOOD_GROUPS } from "@/lib/constants";
 import { getTodayInDhaka } from "@/lib/format";
+import { useQueryClient } from "@tanstack/react-query";
 
 const schema = z.object({
   recipientName: z.string().trim().min(2, "Recipient name is required"),
@@ -47,6 +48,7 @@ type RequestValues = z.infer<typeof schema>;
 
 export default function CreateRequestForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { data: session } = authClient.useSession();
   const user = session?.user;
   const isBlocked = user?.status === "blocked";
@@ -81,6 +83,7 @@ export default function CreateRequestForm() {
         method: "POST",
         body: JSON.stringify(values),
       });
+      await queryClient.invalidateQueries({ queryKey: ["donation-requests"] });
       toast.success("Donation request created successfully");
       router.push("/dashboard");
     } catch (err) {

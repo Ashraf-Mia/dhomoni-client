@@ -15,9 +15,38 @@ export type Profile = {
   createdAt?: string;
 };
 
-export type ApiResponse<T> = {
+export type DonationStatus = "pending" | "inprogress" | "done" | "canceled";
+
+export type DonationRequest = {
+  id: string;
+  requesterId: string;
+  requesterName: string;
+  requesterEmail: string;
+  recipientName: string;
+  recipientDistrict: string;
+  recipientUpazila: string;
+  hospitalName: string;
+  fullAddress: string;
+  bloodGroup: string;
+  donationDate: string; // YYYY-MM-DD
+  donationTime: string; // HH:mm
+  requestMessage: string;
+  status: DonationStatus;
+  donor?: { id: string; name: string; email: string };
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type PaginationMeta = {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+};
+
+export type ApiResponse<T, M = Record<string, unknown>> = {
   success: boolean;
   message: string;
   data: T;
-  meta?: Record<string, unknown>;
+  meta?: M;
 };
