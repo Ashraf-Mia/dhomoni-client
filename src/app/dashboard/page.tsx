@@ -1,7 +1,8 @@
 "use client";
 
+import AdminHome from "@/components/dashboard/admin-home";
 import DonorHome from "@/components/dashboard/donor-home";
-import WelcomeBanner from "@/components/dashboard/welcome-banner";
+// import WelcomeBanner from "@/components/dashboard/welcome-banner";
 import { authClient } from "@/lib/auth-client";
 
 export default function DashboardHome() {
@@ -10,14 +11,8 @@ export default function DashboardHome() {
 
   if (!user) return null;
 
-  if (user.role === "donor") return <DonorHome />;
+  // if (user.role === "donor") return <DonorHome />;
+  if ((user.role ?? "donor") === "donor") return <DonorHome />;
 
-  // Admin ও Volunteer: স্ট্যাট কার্ড নম্বর ১৯-এ যোগ হবে
-
-  return (
-    <WelcomeBanner
-      name={user.name}
-      description="Here is an overview of Dhomoni activity."
-    />
-  );
+  return <AdminHome />;
 }
