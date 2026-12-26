@@ -50,3 +50,10 @@ export type ApiResponse<T, M = Record<string, unknown>> = {
   data: T;
   meta?: M;
 };
+
+export type Overview = {
+  totalUsers: number;
+  totalDonors: number;
+  totalRequests: number;
+  totalFunding: number;
+};

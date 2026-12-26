@@ -25,3 +25,15 @@ export const formatTime = (time: string) => {
   const suffix = hour >= 12 ? "PM" : "AM";
   return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${suffix}`;
 };
+
+export const formatNumber = (value: number) =>
+  new Intl.NumberFormat("en-US").format(value);
+
+// Stripe-এ ডলারে পেমেন্ট ধরা হয়েছে
+export const formatCurrency = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(value);
