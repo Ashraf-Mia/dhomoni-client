@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import CreateRequestForm from "@/components/dashboard/create-request-form";
+// import CreateRequestForm from "@/components/dashboard/create-request-form";
+import RequestForm from "@/components/dashboard/request-form";
 
 export const metadata: Metadata = { title: "Create Donation Request" };
 
@@ -12,7 +13,7 @@ export default function CreateDonationRequestPage() {
           Tell donors where and when blood is needed.
         </p>
       </div>
-      <CreateRequestForm />
+      <RequestForm />
     </div>
   );
 }

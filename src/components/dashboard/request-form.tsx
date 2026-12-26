@@ -3,6 +3,7 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2, ShieldAlert } from "lucide-react";
@@ -19,34 +20,71 @@ import { apiFetch, getErrorMessage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { BLOOD_GROUPS } from "@/lib/constants";
 import { getTodayInDhaka } from "@/lib/format";
-import { useQueryClient } from "@tanstack/react-query";
+import type { DonationRequest } from "@/lib/types";
 
-const schema = z.object({
-  recipientName: z.string().trim().min(2, "Recipient name is required"),
-  recipientDistrict: z.string().min(1, "Select recipient district"),
-  recipientUpazila: z.string().min(1, "Select recipient upazila"),
-  hospitalName: z.string().trim().min(2, "Hospital name is required"),
-  fullAddress: z.string().trim().min(5, "Enter the full address"),
-  bloodGroup: z
-    .string()
-    .refine(
-      (v) => (BLOOD_GROUPS as readonly string[]).includes(v),
-      "Select a blood group",
-    ),
-  donationDate: z
-    .string()
-    .min(1, "Select a donation date")
-    .refine((v) => v >= getTodayInDhaka(), "Date cannot be in the past"),
-  donationTime: z.string().min(1, "Select a donation time"),
-  requestMessage: z
-    .string()
-    .trim()
-    .min(10, "Please explain why blood is needed (at least 10 characters)"),
+const buildSchema = (mode: "create" | "edit") =>
+  z.object({
+    recipientName: z.string().trim().min(2, "Recipient name is required"),
+    recipientDistrict: z.string().min(1, "Select recipient district"),
+    recipientUpazila: z.string().min(1, "Select recipient upazila"),
+    hospitalName: z.string().trim().min(2, "Hospital name is required"),
+    fullAddress: z.string().trim().min(5, "Enter the full address"),
+    bloodGroup: z
+      .string()
+      .refine(
+        (v) => (BLOOD_GROUPS as readonly string[]).includes(v),
+        "Select a blood group",
+      ),
+    // নতুন রিকোয়েস্টে অতীতের তারিখ চলবে না, edit-এ চলবে (সার্ভারের নিয়মের মতো)
+    donationDate:
+      mode === "create"
+        ? z
+            .string()
+            .min(1, "Select a donation date")
+            .refine((v) => v >= getTodayInDhaka(), "Date cannot be in the past")
+        : z.string().min(1, "Select a donation date"),
+    donationTime: z.string().min(1, "Select a donation time"),
+    requestMessage: z
+      .string()
+      .trim()
+      .min(10, "Please explain why blood is needed (at least 10 characters)"),
+  });
+
+const schemas = { create: buildSchema("create"), edit: buildSchema("edit") };
+
+type RequestValues = z.infer<typeof schemas.create>;
+
+const emptyValues: RequestValues = {
+  recipientName: "",
+  recipientDistrict: "",
+  recipientUpazila: "",
+  hospitalName: "",
+  fullAddress: "",
+  bloodGroup: "",
+  donationDate: "",
+  donationTime: "",
+  requestMessage: "",
+};
+
+const toFormValues = (r: DonationRequest): RequestValues => ({
+  recipientName: r.recipientName,
+  recipientDistrict: r.recipientDistrict,
+  recipientUpazila: r.recipientUpazila,
+  hospitalName: r.hospitalName,
+  fullAddress: r.fullAddress,
+  bloodGroup: r.bloodGroup,
+  donationDate: r.donationDate,
+  donationTime: r.donationTime,
+  requestMessage: r.requestMessage,
 });
 
-type RequestValues = z.infer<typeof schema>;
-
-export default function CreateRequestForm() {
+// request দিলে edit মোড, না দিলে create মোড
+export default function RequestForm({
+  request,
+}: {
+  request?: DonationRequest;
+}) {
+  const mode = request ? "edit" : "create";
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: session } = authClient.useSession();
@@ -61,33 +99,39 @@ export default function CreateRequestForm() {
     setValue,
     formState: { errors, isSubmitting, isSubmitted },
   } = useForm<RequestValues>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      recipientName: "",
-      recipientDistrict: "",
-      recipientUpazila: "",
-      hospitalName: "",
-      fullAddress: "",
-      bloodGroup: "",
-      donationDate: "",
-      donationTime: "",
-      requestMessage: "",
-    },
+    resolver: zodResolver(schemas[mode]),
+    defaultValues: request ? toFormValues(request) : emptyValues,
   });
 
   const onSubmit = async (values: RequestValues) => {
     if (isBlocked) return;
 
     try {
-      await apiFetch("/donation-requests", {
-        method: "POST",
-        body: JSON.stringify(values),
-      });
+      if (request) {
+        await apiFetch(`/donation-requests/${request.id}`, {
+          method: "PATCH",
+          body: JSON.stringify(values),
+        });
+        toast.success("Donation request updated successfully");
+      } else {
+        await apiFetch("/donation-requests", {
+          method: "POST",
+          body: JSON.stringify(values),
+        });
+        toast.success("Donation request created successfully");
+      }
+
       await queryClient.invalidateQueries({ queryKey: ["donation-requests"] });
-      toast.success("Donation request created successfully");
-      router.push("/dashboard");
+
+      if (request) router.back();
+      else router.push("/dashboard");
     } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to create donation request"));
+      toast.error(
+        getErrorMessage(
+          err,
+          request ? "Failed to update request" : "Failed to create request",
+        ),
+      );
     }
   };
 
@@ -101,8 +145,9 @@ export default function CreateRequestForm() {
           >
             <ShieldAlert className="mt-0.5 size-4 shrink-0" />
             <p>
-              Your account is blocked, so you cannot create donation requests.
-              Please contact an admin.
+              Your account is blocked, so you cannot{" "}
+              {request ? "edit" : "create"} donation requests. Please contact an
+              admin.
             </p>
           </div>
         )}
@@ -114,7 +159,7 @@ export default function CreateRequestForm() {
                 <Label htmlFor="requesterName">Requester name</Label>
                 <Input
                   id="requesterName"
-                  value={user?.name ?? ""}
+                  value={request?.requesterName ?? user?.name ?? ""}
                   readOnly
                   disabled
                 />
@@ -123,7 +168,7 @@ export default function CreateRequestForm() {
                 <Label htmlFor="requesterEmail">Requester email</Label>
                 <Input
                   id="requesterEmail"
-                  value={user?.email ?? ""}
+                  value={request?.requesterEmail ?? user?.email ?? ""}
                   readOnly
                   disabled
                 />
@@ -211,7 +256,7 @@ export default function CreateRequestForm() {
                 <Input
                   id="donationDate"
                   type="date"
-                  min={getTodayInDhaka()}
+                  min={mode === "create" ? getTodayInDhaka() : undefined}
                   {...register("donationDate")}
                 />
                 <FieldError message={errors.donationDate?.message} />
@@ -238,14 +283,28 @@ export default function CreateRequestForm() {
               <FieldError message={errors.requestMessage?.message} />
             </div>
 
-            <Button
-              type="submit"
-              className="w-full sm:w-auto"
-              disabled={isBlocked || isSubmitting}
-            >
-              {isSubmitting && <Loader2 className="size-4 animate-spin" />}
-              {isSubmitting ? "Requesting..." : "Request"}
-            </Button>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              {request && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => router.back()}
+                  disabled={isSubmitting}
+                >
+                  Cancel
+                </Button>
+              )}
+              <Button type="submit" disabled={isBlocked || isSubmitting}>
+                {isSubmitting && <Loader2 className="size-4 animate-spin" />}
+                {request
+                  ? isSubmitting
+                    ? "Updating..."
+                    : "Update donation request"
+                  : isSubmitting
+                    ? "Requesting..."
+                    : "Request"}
+              </Button>
+            </div>
           </fieldset>
         </form>
       </CardContent>
