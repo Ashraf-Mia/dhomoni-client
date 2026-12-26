@@ -11,6 +11,7 @@ import { useMyRequests } from "@/hooks/use-my-requests";
 import { getErrorMessage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import WelcomeBanner from "./welcome-banner";
+import RequestActions from "../donation/request-actions";
 
 export default function DonorHome() {
   const { data: session } = authClient.useSession();
@@ -59,7 +60,12 @@ export default function DonorHome() {
 
             {!isPending && !isError && (
               <>
-                <RequestsTable requests={requests} />
+                <RequestsTable
+                  requests={requests}
+                  renderActions={(request) => (
+                    <RequestActions request={request} />
+                  )}
+                />
                 <div className="flex justify-end">
                   <Link
                     href="/dashboard/my-donation-requests"

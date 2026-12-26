@@ -16,6 +16,7 @@ import { useMyRequests } from "@/hooks/use-my-requests";
 import { getErrorMessage } from "@/lib/api";
 import { DONATION_STATUSES, DONATION_STATUS_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import RequestActions from "./request-actions";
 
 const PAGE_SIZE = 10;
 
@@ -150,7 +151,12 @@ export default function MyRequestsView() {
                 isPlaceholderData && "opacity-60",
               )}
             >
-              <RequestsTable requests={requests} />
+              <RequestsTable
+                requests={requests}
+                renderActions={(request) => (
+                  <RequestActions request={request} />
+                )}
+              />
             </div>
           )}
 
