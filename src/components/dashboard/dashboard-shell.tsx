@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Droplet, Menu, ShieldAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { authClient } from "@/lib/auth-client";
 import SidebarContent from "./sidebar-content";
+import { cn } from "cn";
 
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -30,12 +31,11 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            render={
-              <Button variant="ghost" size="icon" aria-label="Open menu">
-                <Menu className="size-5" />
-              </Button>
-            }
-          />
+            aria-label="Open menu"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+          >
+            <Menu className="size-5" />
+          </SheetTrigger>
           <SheetContent
             side="left"
             className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground [&>button]:text-sidebar-foreground"

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,6 +25,7 @@ import {
 } from "@/hooks/use-user-mutations";
 import { getErrorMessage } from "@/lib/api";
 import type { Profile } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type Kind = "block" | "unblock" | "volunteer" | "admin";
 
@@ -81,11 +82,13 @@ export default function UserActions({ user }: { user: Profile }) {
   const pending = statusMutation.isPending || roleMutation.isPending;
 
   const openDialog = (next: Kind) => {
+    console.log("[UserActions] menu item clicked:", next); // সাময়িক
     setKind(next);
     setOpen(true);
   };
 
   const handleConfirm = async () => {
+    console.log("[UserActions] confirm clicked:", kind, user.id); // সাময়িক
     try {
       if (kind === "block") {
         await statusMutation.mutateAsync({ id: user.id, status: "blocked" });
@@ -111,29 +114,26 @@ export default function UserActions({ user }: { user: Profile }) {
       {/* modal={false}: ড্রপডাউন থেকে মডাল খুললে পেজ আটকে যাওয়া আটকায় */}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8"
-              aria-label={`Actions for ${user.name}`}
-            >
-              <MoreVertical className="size-4" />
-            </Button>
-          }
-        />
+          aria-label={`Actions for ${user.name}`}
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "icon" }),
+            "size-8",
+          )}
+        >
+          <MoreVertical className="size-4" />
+        </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end" className="w-48">
           {user.status === "active" ? (
             <DropdownMenuItem
-              onSelect={() => openDialog("block")}
+              onClick={() => openDialog("block")}
               className="text-destructive focus:text-destructive"
             >
               <Ban className="size-4" />
               Block
             </DropdownMenuItem>
           ) : (
-            <DropdownMenuItem onSelect={() => openDialog("unblock")}>
+            <DropdownMenuItem onClick={() => openDialog("unblock")}>
               <UserCheck className="size-4" />
               Unblock
             </DropdownMenuItem>
@@ -142,13 +142,13 @@ export default function UserActions({ user }: { user: Profile }) {
           {(canMakeVolunteer || canMakeAdmin) && <DropdownMenuSeparator />}
 
           {canMakeVolunteer && (
-            <DropdownMenuItem onSelect={() => openDialog("volunteer")}>
+            <DropdownMenuItem onClick={() => openDialog("volunteer")}>
               <HeartHandshake className="size-4" />
               Make volunteer
             </DropdownMenuItem>
           )}
           {canMakeAdmin && (
-            <DropdownMenuItem onSelect={() => openDialog("admin")}>
+            <DropdownMenuItem onClick={() => openDialog("admin")}>
               <ShieldCheck className="size-4" />
               Make admin
             </DropdownMenuItem>
