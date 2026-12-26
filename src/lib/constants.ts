@@ -27,3 +27,13 @@ export const DONATION_STATUS_LABELS: Record<
   done: "Done",
   canceled: "Canceled",
 };
+
+export const USER_STATUSES = ["active", "blocked"] as const;
+
+export const USER_STATUS_LABELS: Record<
+  (typeof USER_STATUSES)[number],
+  string
+> = {
+  active: "Active",
+  blocked: "Blocked",
+};
