@@ -57,3 +57,23 @@ export type Overview = {
   totalRequests: number;
   totalFunding: number;
 };
+
+export type ChartRange = "daily" | "weekly" | "monthly";
+
+export type RequestsChartPoint = {
+  key: string;
+  label: string;
+  tooltip: string;
+  count: number;
+};
+
+export type RequestsChartData = {
+  range: ChartRange;
+  total: number;
+  points: RequestsChartPoint[];
+};
+
+export type StatusCount = {
+  status: DonationStatus;
+  count: number;
+};
