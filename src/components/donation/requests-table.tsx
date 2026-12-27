@@ -16,15 +16,21 @@ type Props = {
   requests: DonationRequest[];
   // দিলে শেষে "Actions" কলাম যোগ হয় (নম্বর ১৭-এ ব্যবহার হবে)
   renderActions?: (request: DonationRequest) => ReactNode;
+  showRequester?: boolean;
 };
 
-export default function RequestsTable({ requests, renderActions }: Props) {
+export default function RequestsTable({
+  requests,
+  renderActions,
+  showRequester = false,
+}: Props) {
   return (
     <div className="rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/50">
             <TableHead>Recipient</TableHead>
+            {showRequester && <TableHead>Requester</TableHead>}
             <TableHead>Location</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Time</TableHead>
@@ -42,6 +48,14 @@ export default function RequestsTable({ requests, renderActions }: Props) {
               <TableCell className="whitespace-nowrap font-medium">
                 {request.recipientName}
               </TableCell>
+              {showRequester && (
+                <TableCell className="whitespace-nowrap">
+                  <p className="font-medium">{request.requesterName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {request.requesterEmail}
+                  </p>
+                </TableCell>
+              )}
               <TableCell className="whitespace-nowrap">
                 {request.recipientUpazila}, {request.recipientDistrict}
               </TableCell>

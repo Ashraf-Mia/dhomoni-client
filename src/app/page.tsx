@@ -1,14 +1,13 @@
 "use client";
 
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { Droplet, HandCoins, Mail, Phone, Search } from "lucide-react";
 import { toast } from "sonner";
 
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -55,61 +54,6 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Banner section with a soft gradient background */}
-        <section className="relative overflow-hidden border-b bg-linear-to-br from-primary/15 via-background to-accent/10">
-          {/* Decorative blurred circles for a subtle glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-accent/20 blur-3xl"
-          />
-
-          <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <h1 className="mx-auto max-w-3xl text-4xl leading-tight sm:text-5xl">
-                Donate blood,{" "}
-                <span className="text-primary">save lives.</span>
-              </h1>
-
-              <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-                Dhomoni connects blood donors with people in need across
-                Bangladesh. Join our community and be there when someone needs
-                you.
-              </p>
-
-              {/* Banner action buttons */}
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link
-                  href="/register"
-                  className={buttonVariants({
-                    size: "lg",
-                    className: "h-10 px-5 text-base",
-                  })}
-                >
-                  Join as a donor
-                </Link>
-                <Link
-                  href="/search"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                    className: "h-10 px-5 text-base",
-                  })}
-                >
-                  Search Donors
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
         {/* Featured section */}
         <section>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
