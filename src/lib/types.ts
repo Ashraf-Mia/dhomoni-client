@@ -88,3 +88,13 @@ export type PublicRequest = Pick<
   | "donationDate"
   | "donationTime"
 >;
+
+export type DonorResult = {
+  id: string;
+  name: string;
+  image?: string | null;
+  bloodGroup: string;
+  district: string;
+  upazila: string;
+  email?: string;
+};
