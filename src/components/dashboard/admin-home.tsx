@@ -8,6 +8,8 @@ import { formatCurrency, formatNumber } from "@/lib/format";
 import { useOverview } from "@/hooks/use-overview";
 import StatCard from "./stat-card";
 import WelcomeBanner from "./welcome-banner";
+import RequestsChart from "./requests-chart";
+import StatusBreakdown from "./status-breakdown";
 
 export default function AdminHome() {
   const { data: session } = authClient.useSession();
@@ -70,7 +72,12 @@ export default function AdminHome() {
         </section>
       )}
 
-      {/* নম্বর ২৩-এ এখানে চার্ট যোগ হবে */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <RequestsChart />
+        </div>
+        <StatusBreakdown />
+      </div>
     </div>
   );
 }
