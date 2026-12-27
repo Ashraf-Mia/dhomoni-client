@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -15,6 +15,7 @@ import { PasswordInput } from "@/components/shared/password-input";
 import FieldError from "@/components/shared/field-error";
 import { authClient } from "@/lib/auth-client";
 import { getSafeRedirect } from "@/lib/redirect";
+import { hardRedirect } from "@/lib/navigation";
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email address"),
@@ -24,7 +25,6 @@ const schema = z.object({
 type LoginValues = z.infer<typeof schema>;
 
 export default function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
 
@@ -48,10 +48,8 @@ export default function LoginForm() {
         toast.error(error.message ?? "Invalid email or password");
         return;
       }
-
+      await hardRedirect(getSafeRedirect(callbackUrl));
       toast.success("Logged in successfully");
-      router.push(getSafeRedirect(callbackUrl));
-      router.refresh();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
     }

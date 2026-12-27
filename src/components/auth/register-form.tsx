@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,6 +20,7 @@ import { authClient } from "@/lib/auth-client";
 import { BLOOD_GROUPS } from "@/lib/constants";
 import { uploadToImgBB } from "@/lib/imgbb";
 import { getSafeRedirect } from "@/lib/redirect";
+import { hardRedirect } from "@/lib/navigation";
 
 const schema = z
   .object({
@@ -50,7 +51,6 @@ type RegisterValues = z.infer<typeof schema>;
 const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
 
 export default function RegisterForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
 
@@ -120,10 +120,8 @@ export default function RegisterForm() {
         toast.error(error.message ?? "Registration failed");
         return;
       }
-
+      await hardRedirect(getSafeRedirect(callbackUrl));
       toast.success("Welcome to Dhomoni!");
-      router.push(getSafeRedirect(callbackUrl));
-      router.refresh();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
     }
