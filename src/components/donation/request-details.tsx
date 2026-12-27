@@ -12,6 +12,7 @@ import { useRequest } from "@/hooks/use-request";
 import { ApiError, getErrorMessage } from "@/lib/api";
 import { formatDate, formatTime } from "@/lib/format";
 import StatusBadge from "./status-badge";
+import DonateSection from "./donate-section";
 
 function DetailItem({
   label,
@@ -136,7 +137,7 @@ export default function RequestDetails({ id }: { id: string }) {
             </div>
           )}
 
-          {/* Donate বাটন ও মডাল নম্বর ২৮-এ এখানে বসবে */}
+          <DonateSection request={request} />
         </CardContent>
       </Card>
     </div>

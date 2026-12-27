@@ -15,3 +15,9 @@ export const CAN_DONATE_TO: Record<BloodGroupValue, BloodGroupValue[]> = {
 
 export const getCanReceiveFrom = (group: BloodGroupValue): BloodGroupValue[] =>
   BLOOD_GROUPS.filter((donor) => CAN_DONATE_TO[donor].includes(group));
+
+// ডোনারের গ্রুপ থেকে রিকোয়েস্টের গ্রুপে লাল রক্তকণিকা সামঞ্জস্য আছে কিনা
+export const isCompatible = (donor: string, recipient: string) =>
+  (CAN_DONATE_TO[donor as BloodGroupValue] ?? []).includes(
+    recipient as BloodGroupValue,
+  );

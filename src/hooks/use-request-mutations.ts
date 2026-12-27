@@ -29,3 +29,14 @@ export function useUpdateRequestStatus() {
     },
   });
 }
+
+export function useDonateToRequest() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiFetch(`/donation-requests/${id}/donate`, { method: "PATCH" }),
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: ["donation-requests"] }),
+  });
+}
