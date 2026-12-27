@@ -77,3 +77,14 @@ export type StatusCount = {
   status: DonationStatus;
   count: number;
 };
+
+export type PublicRequest = Pick<
+  DonationRequest,
+  | "id"
+  | "recipientName"
+  | "recipientDistrict"
+  | "recipientUpazila"
+  | "bloodGroup"
+  | "donationDate"
+  | "donationTime"
+>;

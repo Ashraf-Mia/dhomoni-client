@@ -47,11 +47,12 @@ export const clearToken = () => {
   cached = null;
 };
 
+type ApiInit = RequestInit & { auth?: boolean };
 export async function apiFetch<T = unknown>(
   path: string,
-  init: RequestInit = {},
+  { auth = true, ...init }: ApiInit = {},
 ): Promise<T> {
-  const token = await getToken();
+  const token = auth ? await getToken() : null;
   const headers = new Headers(init.headers);
 
   if (token) headers.set("Authorization", `Bearer ${token}`);
