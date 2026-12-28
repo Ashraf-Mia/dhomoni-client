@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
 import NavbarFallback from "@/components/layout/navbar-fallback";
+import ChatWidget from "@/components/chatbot/chat-widget";
 
 export default function SiteLayout({
   children,
@@ -15,6 +16,7 @@ export default function SiteLayout({
       </Suspense>
       <div className="flex-1">{children}</div>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }
