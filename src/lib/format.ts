@@ -37,3 +37,12 @@ export const formatCurrency = (value: number) =>
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(value);
+
+// "2026-12-28T10:00:00.000Z" → "28 Dec 2026" (ঢাকার সময়ে)
+export const formatTimestamp = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  });

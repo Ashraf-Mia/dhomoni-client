@@ -98,3 +98,18 @@ export type DonorResult = {
   upazila: string;
   email?: string;
 };
+
+export type FundingItem = {
+  id: string;
+  donorName: string;
+  amount: number;
+  currency: string;
+  paidAt: string;
+};
+
+export type FundingMeta = PaginationMeta & { totalAmount: number };
+
+export type ConfirmResult = {
+  status: "paid" | "unpaid" | "expired";
+  funding: FundingItem | null;
+};
