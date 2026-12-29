@@ -82,13 +82,13 @@ export default function UserActions({ user }: { user: Profile }) {
   const pending = statusMutation.isPending || roleMutation.isPending;
 
   const openDialog = (next: Kind) => {
-    console.log("[UserActions] menu item clicked:", next); // সাময়িক
+    // console.log("[UserActions] menu item clicked:", next);
     setKind(next);
     setOpen(true);
   };
 
   const handleConfirm = async () => {
-    console.log("[UserActions] confirm clicked:", kind, user.id); // সাময়িক
+    // console.log("[UserActions] confirm clicked:", kind, user.id);
     try {
       if (kind === "block") {
         await statusMutation.mutateAsync({ id: user.id, status: "blocked" });
