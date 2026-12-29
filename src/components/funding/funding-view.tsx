@@ -29,7 +29,6 @@ export default function FundingView() {
   const { data: session } = authClient.useSession();
   const isBlocked = session?.user.status === "blocked";
 
-  // URL থেকে পড়া মান যাচাই করে নেওয়া হয়
   const rawPage = Number(searchParams.get("page"));
   const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
   const sessionId = searchParams.get("session_id");
@@ -75,7 +74,6 @@ export default function FundingView() {
     [confirmPayment],
   );
 
-  // Stripe থেকে ফেরার পর: URL পরিষ্কার করে, session_id থাকলে একবারই confirm চালায়
   useEffect(() => {
     if (canceled) {
       setBanner({ kind: "canceled" });
@@ -93,7 +91,6 @@ export default function FundingView() {
     }
   }, [canceled, sessionId, page, router, buildUrl, runConfirm]);
 
-  // পেজ নম্বর শেষ পেজের চেয়ে বড় হলে শেষ পেজে নিয়ে যায়
   useEffect(() => {
     if (isPlaceholderData || !meta || page <= meta.totalPages) return;
     router.replace(buildUrl(meta.totalPages), { scroll: false });

@@ -20,7 +20,7 @@ export default function DonorHome() {
   });
 
   const requests = data?.data ?? [];
-  // একটাও রিকোয়েস্ট না থাকলে পুরো সেকশন লুকানো থাকবে
+
   const showSection = isPending || isError || requests.length > 0;
 
   return (

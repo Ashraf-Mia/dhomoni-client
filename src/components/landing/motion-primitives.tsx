@@ -9,7 +9,6 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-// ইউজারের ওএসে "reduce motion" থাকলে নড়াচড়া নিজে বন্ধ হয়
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
@@ -21,7 +20,6 @@ type RevealProps = {
   y?: number;
 };
 
-// স্ক্রলে দৃশ্যমান হলে নিচ থেকে ভেসে ওঠে (একবারই)
 export function Reveal({
   children,
   className,
@@ -88,7 +86,6 @@ export function StaggerItem({
   );
 }
 
-// স্ক্রিনে এলে 0 থেকে গুনে ওঠে
 export function CountUp({
   to,
   duration = 1.8,

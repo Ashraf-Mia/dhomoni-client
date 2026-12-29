@@ -27,7 +27,7 @@ export function useRequestsChart(range: ChartRange) {
     queryKey: ["stats", "requests-chart", userId, range],
     enabled,
     staleTime: 0,
-    // রেঞ্জ বদলের সময় আগের চার্ট ধরে রাখে, ফাঁকা ঝলকানি আসে না
+
     placeholderData: keepPreviousData,
     queryFn: () =>
       apiFetch<ApiResponse<RequestsChartData>>(

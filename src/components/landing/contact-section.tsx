@@ -65,7 +65,6 @@ export default function ContactSection() {
     defaultValues: { name: "", email: "", message: "" },
   });
 
-  // রিকোয়ারমেন্টে শুধু UI চাওয়া হয়েছে, তাই বার্তা কোথাও পাঠানো হচ্ছে না।
   const onSubmit = async () => {
     await new Promise((resolve) => setTimeout(resolve, 700));
     reset();

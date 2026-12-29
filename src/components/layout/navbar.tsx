@@ -149,7 +149,6 @@ export default function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* ডেস্কটপ: সেশন লোড হওয়া পর্যন্ত স্কেলেটন, যাতে করে রিলোডে "Login" না ঝলকায় */}
           <div className="hidden md:block">
             {isPending ? (
               <Skeleton className="size-9 rounded-full" />

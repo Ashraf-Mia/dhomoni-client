@@ -34,7 +34,7 @@ export default function UsersTable({ users, currentUserId }: Props) {
         <TableBody>
           {users.map((user) => {
             const isSelf = user.id === currentUserId;
-            // নিজেকে বা অ্যাডমিনকে ব্লক/বদল করা যায় না (সার্ভারও আটকায়)
+
             const hasActions = !isSelf && user.role !== "admin";
 
             return (

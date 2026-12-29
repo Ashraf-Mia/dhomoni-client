@@ -10,7 +10,7 @@ import ChatPanel from "./chat-panel";
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
-  // চ্যাটের অবস্থা এখানে থাকে, তাই প্যানেল বন্ধ করে আবার খুললেও কথোপকথন থাকে
+
   const chat = useChat();
 
   const toggle = () => {
@@ -36,7 +36,6 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* কিছুক্ষণ পর পাশে ছোট ইঙ্গিত, খুললে চলে যায় */}
       <AnimatePresence>
         {!open && !hintDismissed && (
           <motion.div

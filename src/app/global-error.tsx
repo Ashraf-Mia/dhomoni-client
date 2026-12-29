@@ -1,10 +1,7 @@
-"use client"; // Error boundaries must be Client Components
+"use client";
 
 import { useEffect } from "react";
 
-// This file replaces the root layout when it fails, so it must render
-// its own <html> and <body> tags and cannot use the global stylesheet.
-// The colors below match the site theme from globals.css.
 export default function GlobalError({
   error,
   retry,
@@ -13,7 +10,6 @@ export default function GlobalError({
   retry: () => void;
 }) {
   useEffect(() => {
-    // Log the error so it can be inspected in the browser console
     console.error(error);
   }, [error]);
 

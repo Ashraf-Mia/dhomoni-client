@@ -1,4 +1,4 @@
-"use client"; // Error boundaries must be Client Components
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -13,7 +13,6 @@ export default function Error({
   retry: () => void;
 }) {
   useEffect(() => {
-    // Log the error so it can be inspected in the browser console
     console.error(error);
   }, [error]);
 

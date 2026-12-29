@@ -111,7 +111,6 @@ export default function UserActions({ user }: { user: Profile }) {
 
   return (
     <>
-      {/* modal={false}: ড্রপডাউন থেকে মডাল খুললে পেজ আটকে যাওয়া আটকায় */}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger
           aria-label={`Actions for ${user.name}`}

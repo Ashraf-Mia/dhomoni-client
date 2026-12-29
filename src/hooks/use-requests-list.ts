@@ -17,7 +17,6 @@ export function useRequestsList(
   const userId = session?.user.id;
   const role = session?.user.role;
 
-  // "all" শুধু admin ও volunteer-এর জন্য
   const allowed = scope === "my" || role === "admin" || role === "volunteer";
 
   return useQuery({

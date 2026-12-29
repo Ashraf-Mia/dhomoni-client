@@ -1,9 +1,5 @@
 import { Spinner } from "@/components/ui/spinner";
 
-/**
- * Lightweight loading UI shown while a route segment is loading.
- * Used by the loading.tsx files of the site, dashboard, and auth groups.
- */
 export default function RouteLoader({
   label = "Loading...",
 }: {

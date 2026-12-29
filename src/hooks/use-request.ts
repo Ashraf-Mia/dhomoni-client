@@ -9,7 +9,7 @@ export function useRequest(id: string) {
     queryKey: ["donation-requests", "detail", id],
     queryFn: () =>
       apiFetch<ApiResponse<DonationRequest>>(`/donation-requests/${id}`),
-    // 404/403 এ আবার চেষ্টা করে লাভ নেই
+
     retry: (count, error) =>
       !(error instanceof ApiError && error.status < 500) && count < 1,
   });

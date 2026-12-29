@@ -8,12 +8,10 @@ export const toActor = (user: { id: string; role?: string | null }): Actor => ({
   role: (user.role ?? "donor") as Role,
 });
 
-// edit/delete: admin সব , donor শুধু নিজেরটা, volunteer পারবে না
 export const canManageRequest = (actor: Actor, request: DonationRequest) =>
   actor.role === "admin" ||
   (actor.role === "donor" && request.requesterId === actor.id);
 
-// done/canceled: শুধু inprogress অবস্থায়
 export const canChangeRequestStatus = (
   actor: Actor,
   request: DonationRequest,

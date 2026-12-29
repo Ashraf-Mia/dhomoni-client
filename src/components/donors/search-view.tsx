@@ -33,7 +33,6 @@ export default function SearchView() {
   const searchParams = useSearchParams();
   const [resetCount, setResetCount] = useState(0);
 
-  // URL থেকে পড়া প্রতিটা মান যাচাই করা হয়, ভুল হলে খালি ধরা হয়
   const bloodGroup =
     BLOOD_GROUPS.find((g) => g === searchParams.get("bloodGroup")) ?? "";
   const district =
@@ -47,7 +46,7 @@ export default function SearchView() {
   const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
 
   const filters: SearchFilters = { bloodGroup, district, upazila };
-  // গ্রুপ না বাছা পর্যন্ত কোনো ডোনার দেখানো হয় না (রিকোয়ারমেন্ট)
+
   const hasSearched = Boolean(bloodGroup);
 
   const { data, isPending, isError, error, refetch, isPlaceholderData } =
@@ -62,7 +61,6 @@ export default function SearchView() {
   const donors = data?.data ?? [];
   const meta = data?.meta;
 
-  // পেজ নম্বর শেষ পেজের চেয়ে বড় হলে শেষ পেজে নিয়ে যায়
   useEffect(() => {
     if (isPlaceholderData || !meta || page <= meta.totalPages) return;
     router.replace(buildUrl(pathname, filters, meta.totalPages), {
@@ -92,7 +90,6 @@ export default function SearchView() {
   const currentUrl = buildUrl(pathname, filters, page);
   const loginHref = `/login?callbackUrl=${encodeURIComponent(currentUrl)}`;
 
-  // ফল না পেলে একটা ধাপ শিথিল করার প্রস্তাব
   const widen = upazila
     ? {
         label: `Search all of ${district}`,
@@ -116,7 +113,6 @@ export default function SearchView() {
       />
 
       <SearchForm
-        // URL বদলালে (Back, হোমের বাটন ইত্যাদি) ফর্ম নতুন মানে ভরে যায়
         key={`${bloodGroup}|${district}|${upazila}|${resetCount}`}
         initial={filters}
         onSearch={(next) => search(next)}

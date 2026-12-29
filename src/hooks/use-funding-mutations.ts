@@ -23,7 +23,7 @@ export function useConfirmPayment() {
         method: "POST",
         body: JSON.stringify({ sessionId }),
       }),
-    // ফান্ডের তালিকা আর ড্যাশবোর্ডের "Total funding" দুটোই ফ্রেশ হয়
+
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ["funding"] }),

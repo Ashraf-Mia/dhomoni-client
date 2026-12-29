@@ -55,7 +55,7 @@ export default function ConfirmDialog({
               destructive && buttonVariants({ variant: "destructive" }),
             )}
             onClick={(e) => {
-              e.preventDefault(); // কাজ শেষ না হওয়া পর্যন্ত মডাল খোলা রাখার জন্য
+              e.preventDefault();
               onConfirm();
             }}
           >

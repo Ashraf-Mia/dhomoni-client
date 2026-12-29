@@ -25,7 +25,6 @@ const QUICK_AMOUNTS = [5, 10, 25, 50];
 const MIN_AMOUNT = 1;
 const MAX_AMOUNT = 10000;
 
-// সার্ভারের দেওয়া লিংক Stripe-এর না হলে রিডাইরেক্ট করা হয় না
 const isStripeUrl = (value: string) => {
   try {
     const url = new URL(value);
@@ -48,7 +47,6 @@ export default function GiveFundDialog({ open, onOpenChange }: Props) {
 
   const busy = startCheckout.isPending || redirecting;
 
-  // Stripe থেকে Back চাপলে ব্রাউজার পুরোনো অবস্থায় পেজ ফেরত দেয়, তখন বাটন আটকে থাকে
   useEffect(() => {
     const onShow = (event: PageTransitionEvent) => {
       if (event.persisted) setRedirecting(false);
@@ -152,7 +150,6 @@ export default function GiveFundDialog({ open, onOpenChange }: Props) {
                 disabled={busy}
                 value={amountText}
                 onChange={(e) => {
-                  // শুধু সংখ্যা, সর্বোচ্চ ৫ অঙ্ক
                   setAmountText(e.target.value.replace(/\D/g, "").slice(0, 5));
                   setError("");
                 }}

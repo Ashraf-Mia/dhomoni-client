@@ -25,7 +25,6 @@ export default function AllUsersView() {
   const searchParams = useSearchParams();
   const { data: session } = authClient.useSession();
 
-  // URL থেকে পড়া মান যাচাই করে নেওয়া হয়, ভুল হলে ডিফল্টে ফিরে যায়
   const rawPage = Number(searchParams.get("page"));
   const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
   const rawStatus = searchParams.get("status");
@@ -49,7 +48,6 @@ export default function AllUsersView() {
     return query ? `${pathname}?${query}` : pathname;
   };
 
-  // পেজ নম্বর শেষ পেজের চেয়ে বড় হলে (যেমন ব্লক করে তালিকা ছোট হলে) শেষ পেজে নিয়ে যায়
   useEffect(() => {
     if (isPlaceholderData || !meta || page <= meta.totalPages) return;
 

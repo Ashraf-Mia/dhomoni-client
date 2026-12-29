@@ -24,14 +24,13 @@ export function useDonorSearch({
   const loggedIn = Boolean(session);
 
   return useQuery({
-    // লগইন অবস্থা কী-তে আছে, তাই ইমেইলসহ ও ইমেইল ছাড়া ফল কখনো মিশবে না
     queryKey: [
       "donors",
       "search",
       loggedIn,
       { bloodGroup, district, upazila, page, limit },
     ],
-    // গ্রুপ না বাছা পর্যন্ত কোনো রিকোয়েস্ট যাবে না, আর সেশন জানার আগেও নয়
+
     enabled: Boolean(bloodGroup) && !sessionPending,
     placeholderData: keepPreviousData,
     queryFn: () => {

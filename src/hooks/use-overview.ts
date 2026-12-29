@@ -12,9 +12,9 @@ export function useOverview() {
 
   return useQuery({
     queryKey: ["stats", "overview", userId],
-    // শুধু অ্যাডমিন ও ভলান্টিয়ার, সার্ভারও অন্যদের আটকায়
+
     enabled: Boolean(userId) && (role === "admin" || role === "volunteer"),
-    // হোমে ঢুকলেই তাজা সংখ্যা আনবে
+
     staleTime: 0,
     queryFn: () => apiFetch<ApiResponse<Overview>>("/stats/overview"),
   });

@@ -9,7 +9,7 @@ import type { DonorResult } from "@/lib/types";
 
 type Props = {
   donor: DonorResult;
-  // ইমেইল না থাকলে লগইনের লিংক, লগইনের পর এই সার্চেই ফিরে আসে
+
   loginHref: string;
 };
 

@@ -10,6 +10,6 @@ export const siteConfig = {
   social: {
     x: "https://x.com",
   },
-  // new Date() সরাসরি ব্যবহার করলে Cache Components এরর দেয়, তাই স্থির মান
+
   copyrightYear: 2026,
 };

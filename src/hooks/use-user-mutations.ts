@@ -7,7 +7,6 @@ import {
 } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 
-// তালিকা ও ড্যাশবোর্ডের সংখ্যা (donor count) দুটোই ফ্রেশ করার জন্য
 const refreshAfterChange = (queryClient: QueryClient) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: ["users"] }),

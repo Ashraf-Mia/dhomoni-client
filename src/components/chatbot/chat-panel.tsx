@@ -37,12 +37,10 @@ export default function ChatPanel({ chat, onClose }: Props) {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // খোলার সাথে সাথে লেখার ঘরে ফোকাস
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  // নতুন বার্তা বা টাইপিং শুরু হলে নিচে স্ক্রল
   useEffect(() => {
     const list = listRef.current;
     if (list) list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
@@ -65,7 +63,6 @@ export default function ChatPanel({ chat, onClose }: Props) {
       }}
       className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl"
     >
-      {/* হেডার */}
       <header className="flex items-center gap-3 bg-secondary px-4 py-3 text-secondary-foreground">
         <span
           aria-hidden
@@ -104,7 +101,6 @@ export default function ChatPanel({ chat, onClose }: Props) {
         </Button>
       </header>
 
-      {/* সবসময় দেখা যাওয়া সতর্কবার্তা */}
       <p className="flex items-start gap-2 border-b bg-amber-50 px-4 py-2 text-xs text-amber-900">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         <span>
@@ -113,7 +109,6 @@ export default function ChatPanel({ chat, onClose }: Props) {
         </span>
       </p>
 
-      {/* বার্তার তালিকা */}
       <div
         ref={listRef}
         role="log"
@@ -170,7 +165,6 @@ export default function ChatPanel({ chat, onClose }: Props) {
         )}
       </div>
 
-      {/* ইনপুট */}
       <form
         onSubmit={(e) => {
           e.preventDefault();

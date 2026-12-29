@@ -9,7 +9,6 @@ export type ChatMessage = { id: string; role: ChatRole; content: string };
 
 type ChatReply = { reply: string; disclaimer: string };
 
-// সার্ভার সর্বোচ্চ ১২টা বার্তা নেয়
 const MAX_SENT = 12;
 
 export function useChat() {
@@ -18,7 +17,7 @@ export function useChat() {
   const [error, setError] = useState("");
 
   const idRef = useRef(0);
-  // "Clear chat" চাপার পর আগের অপেক্ষমাণ উত্তর যেন নতুন চ্যাটে না ঢোকে
+
   const sessionRef = useRef(0);
 
   const nextId = () => String(++idRef.current);
@@ -31,7 +30,7 @@ export function useChat() {
     try {
       const res = await apiFetch<ApiResponse<ChatReply>>("/chatbot", {
         method: "POST",
-        auth: false, // চ্যাটবট পাবলিক, টোকেন লাগে না
+        auth: false,
         body: JSON.stringify({
           messages: history
             .slice(-MAX_SENT)
@@ -68,7 +67,6 @@ export function useChat() {
     void request(history);
   };
 
-  // শেষ বার্তা ব্যবহারকারীর হলে (মানে উত্তর আসেনি) আবার চেষ্টা
   const retry = () => {
     if (isSending || messages[messages.length - 1]?.role !== "user") return;
     void request(messages);

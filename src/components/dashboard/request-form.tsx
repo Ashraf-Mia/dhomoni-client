@@ -35,7 +35,7 @@ const buildSchema = (mode: "create" | "edit") =>
         (v) => (BLOOD_GROUPS as readonly string[]).includes(v),
         "Select a blood group",
       ),
-    // নতুন রিকোয়েস্টে অতীতের তারিখ চলবে না, edit-এ চলবে (সার্ভারের নিয়মের মতো)
+
     donationDate:
       mode === "create"
         ? z

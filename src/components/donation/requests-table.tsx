@@ -14,7 +14,7 @@ import StatusBadge from "./status-badge";
 
 type Props = {
   requests: DonationRequest[];
-  // দিলে শেষে "Actions" কলাম যোগ হয় (নম্বর ১৭-এ ব্যবহার হবে)
+
   renderActions?: (request: DonationRequest) => ReactNode;
   showRequester?: boolean;
 };
@@ -74,13 +74,19 @@ export default function RequestsTable({
                 <StatusBadge status={request.status} />
               </TableCell>
               <TableCell className="whitespace-nowrap">
-                {request.status === "inprogress" && request.donor ? (
+                {request.donor &&
+                (request.status === "inprogress" ||
+                  request.status === "done") ? (
                   <div>
                     <p className="font-medium">{request.donor.name}</p>
                     <p className="text-xs text-muted-foreground">
                       {request.donor.email}
                     </p>
                   </div>
+                ) : request.status === "pending" ? (
+                  <span className="text-sm text-muted-foreground">
+                    Waiting for a donor
+                  </span>
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}

@@ -127,15 +127,16 @@ export default function RequestDetails({ id }: { id: string }) {
             </p>
           </div>
 
-          {request.status === "inprogress" && request.donor && (
-            <div className="rounded-lg border border-accent/30 bg-accent/10 p-4">
-              <p className="text-sm text-muted-foreground">Donor</p>
-              <p className="font-medium">{request.donor.name}</p>
-              <p className="text-sm text-muted-foreground">
-                {request.donor.email}
-              </p>
-            </div>
-          )}
+          {(request.status === "inprogress" || request.status === "done") &&
+            request.donor && (
+              <div className="rounded-lg border border-accent/30 bg-accent/10 p-4">
+                <p className="text-sm text-muted-foreground">Donor</p>
+                <p className="font-medium">{request.donor.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {request.donor.email}
+                </p>
+              </div>
+            )}
 
           <DonateSection request={request} />
         </CardContent>
